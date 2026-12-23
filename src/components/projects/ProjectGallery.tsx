@@ -14,7 +14,8 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
         {images.map((img, i) => (
           <div
             key={`${img.src}-${i}`}
-            className="snap-center shrink-0 w-[85vw] md:w-[800px] aspect-video border border-border-hairline bg-bg-off-white relative group"
+            style={{ aspectRatio: img.ratio ?? "16 / 9" }}
+            className="snap-center shrink-0 w-[85vw] md:w-[800px] border border-border-hairline bg-bg-off-white relative group"
           >
             <Image
               src={img.src}

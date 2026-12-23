@@ -5,7 +5,7 @@ export interface Project {
   techStack: string[];
   tags: string[];
   links: { label: string; href: string }[];
-  images: { src: string; label: string }[];
+  images: { src: string; label: string; ratio?: string }[];
   metadata: {
     role: string;
     focus: string;
@@ -111,18 +111,25 @@ const projects: Project[] = [
     slug: "siwayut",
     name: "Siwayut Catering",
     description:
-      "A catering management platform with a public landing page, order form, order tracking, and an admin panel, built on a custom vanilla PHP MVC framework.",
+      "A catering management platform with a browsable menu catalog, cart ordering, order tracking, and an admin panel, built on a custom vanilla PHP MVC framework.",
     techStack: ["PHP", "MySQL", "Tailwind CSS"],
     tags: ["University Coursework", "Solo Project"],
     links: [{ label: "GitHub", href: "https://github.com/dxnz-id/siwayut-catering" }],
     images: [
       {
-        src: "https://lh3.googleusercontent.com/aida-public/AB6AXuD3S7WYzbvZ3M49AS1ojQ9fE6vIUNFfsMPwpUJVvASmsS7232hwh6J54lYKoRL7pco8U5eIoAhlzu5I07RJK02OuNE9iooTJwkXAKq398FFtpj9Ty7zwusvF1qZQlwpiGEUuSCKRm2z9AZrr6iymuReKokWAuOfADRNAwxoTNtTKayS0AosH23RAntQI10gnKldiWSgxRJJKxqumCox-vpIzhRlzlHpZ7HnpaFxy2IFJCisuP_8nLg7Wdes8ziHV8oF174e5dPuOqdC",
-        label: "Dashboard",
+        src: "/images/projects/siwayut/landing.webp",
+        label: "Landing Page",
+        ratio: "16 / 10",
       },
       {
-        src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBUp5bZElFn40puK0yrY_7BoPSCWZuodq3EfQqM-6Wq-04XTN2vkrLHec-FTWJD30uz5eth470EBgBLlx5wljXYxXcn3uwNNyRjAyX_SPYy594djBwsWNL7ZZvFj4N8_y19Ms0XdIJoEl4-y9McM4YcDszveqETCxQzrEE-52BCeVYxOEXFGQ3FkUA42Nnlu5U3nJq6__n9bltMBgmXNf9dCp36NytAGA-U1HzEJlg8bhzY1u8ht84Bob1BAOXoMrXSXb95GbmPIVmw",
-        label: "Mobile Interface",
+        src: "/images/projects/siwayut/menu-catalog.webp",
+        label: "Menu Catalog",
+        ratio: "16 / 10",
+      },
+      {
+        src: "/images/projects/siwayut/menu-detail.webp",
+        label: "Menu Detail",
+        ratio: "16 / 10",
       },
     ],
     metadata: {
@@ -132,14 +139,13 @@ const projects: Project[] = [
     },
     features: [
       {
-        title: "Landing Page",
+        title: "Menu Catalog",
         description:
-          "A public-facing page showcasing the catering menu and services.",
+          "Browse the menu across five categories, with filters to narrow the list.",
       },
       {
-        title: "Order Form",
-        description:
-          "A simple form for customers to submit catering orders online.",
+        title: "Online Ordering",
+        description: "Add dishes to a cart and place an order online.",
       },
       {
         title: "Order Tracking",
