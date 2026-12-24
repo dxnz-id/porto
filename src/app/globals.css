@@ -76,7 +76,7 @@
   font-family: var(--font-family-headline);
   font-size: 72px;
   line-height: 80px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 
@@ -123,8 +123,7 @@
   font-size: 12px;
   line-height: 16px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -161,6 +160,12 @@ body {
 ::selection {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+/* Visible keyboard focus ring, inside the palette */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* ═══════════════════════════════════════════════════════════════════

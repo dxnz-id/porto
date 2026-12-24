@@ -11,7 +11,7 @@ interface FormState {
 }
 
 const inputClass =
-  "w-full bg-transparent border-0 border-b border-border-hairline focus:ring-0 focus:border-primary p-0 py-3 text-body-lg text-primary placeholder:text-tertiary-fixed-dim transition-colors outline-none rounded-none";
+  "w-full bg-transparent border-0 border-b border-border-hairline focus:ring-0 focus:border-primary p-0 py-3 text-body-lg text-primary placeholder:text-secondary transition-colors outline-none rounded-none";
 
 const labelClass =
   "text-label-caps text-secondary uppercase tracking-widest";

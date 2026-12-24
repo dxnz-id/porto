@@ -18,7 +18,7 @@ export default function KeyFeatures({ features }: KeyFeaturesProps) {
             key={title}
             className="border-t border-border-hairline pt-6 flex flex-col gap-2"
           >
-            <h3 className="text-label-mono font-bold text-primary">{title}</h3>
+            <h3 className="text-label-mono font-semibold text-primary">{title}</h3>
             <p className="text-body-md text-secondary">{description}</p>
           </div>
         ))}

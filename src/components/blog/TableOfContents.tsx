@@ -88,7 +88,7 @@ export default function TableOfContents({
       className="hidden xl:flex fixed top-1/2 -translate-y-1/2 right-0 z-40 w-[240px] justify-end pr-8 group"
       aria-label="Table of contents"
     >
-      <div className="flex flex-col gap-[5px] items-end w-full">
+      <div className="flex flex-col gap-1 items-end w-full">
         {headings.map(({ id, text, level }) => {
           const isActive = activeId === id;
           const barWidth = level === 2 ? 16 : 10;
@@ -112,7 +112,7 @@ export default function TableOfContents({
               {/* Bar indicator */}
               <div
                 style={{ width: barWidth }}
-                className={`h-0.5 transition-all duration-200 rounded-full ${
+                className={`h-0.5 transition-[background-color,opacity] duration-200 rounded-full ${
                   isActive
                     ? "bg-primary opacity-100"
                     : "bg-secondary/40 group-hover/item:bg-secondary opacity-60"

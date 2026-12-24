@@ -66,7 +66,7 @@ export default function Navbar() {
         {/* Logo */}
         <TransitionLink
           href="/"
-          className="font-headline font-bold tracking-tighter text-primary text-[24px] md:text-[28px]"
+          className="font-headline font-semibold tracking-tighter text-primary text-[24px] md:text-[28px]"
         >
           DXNZ
         </TransitionLink>

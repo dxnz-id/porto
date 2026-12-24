@@ -107,7 +107,7 @@ export default function IntroSection() {
             ].map(({ label, items }, i) => (
               <div key={label} className="stack-category">
                 <div className="flex items-baseline gap-3 mb-3">
-                  <span className="text-[11px] font-mono tabular-nums text-secondary">
+                  <span className="text-xs font-mono tabular-nums text-secondary">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="text-label-caps text-primary">{label}</h3>

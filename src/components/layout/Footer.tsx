@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <TransitionLink
             href="/"
-            className="font-headline text-[24px] text-primary font-bold tracking-tighter"
+            className="font-headline text-[24px] text-primary font-semibold tracking-tighter"
           >
             DXNZ
           </TransitionLink>

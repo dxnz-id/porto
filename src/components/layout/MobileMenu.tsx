@@ -155,7 +155,7 @@ export default function MobileMenu({
         <TransitionLink
           href="/"
           onNavigate={onClose}
-          className="font-headline font-bold tracking-tighter text-primary text-[24px]"
+          className="font-headline font-semibold tracking-tighter text-primary text-[24px]"
         >
           DXNZ
         </TransitionLink>
@@ -191,7 +191,7 @@ export default function MobileMenu({
               }`}
             >
               {/* Index */}
-              <span className="text-[11px] font-mono tabular-nums text-secondary w-6 shrink-0">
+              <span className="text-xs font-mono tabular-nums text-secondary w-6 shrink-0">
                 0{i + 1}
               </span>
               {/* Label */}

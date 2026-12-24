@@ -115,7 +115,7 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
               className="group/btn absolute left-0 top-0 bottom-0 w-1/4 z-20 flex items-center justify-start pl-4 opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 ease-in-out"
               aria-label="Previous image"
             >
-              <div className="rounded-full bg-surface/90 flex items-center justify-center text-primary group-hover/btn:bg-surface group-hover/btn:scale-105 transition-all duration-200 shadow-sm w-8 h-8">
+              <div className="rounded-full bg-surface/90 flex items-center justify-center text-primary group-hover/btn:bg-surface transition-colors duration-200 shadow-sm w-8 h-8">
                 <ChevronLeft size={20} />
               </div>
             </button>
@@ -127,7 +127,7 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
               className="group/btn absolute right-0 top-0 bottom-0 w-1/4 z-20 flex items-center justify-end pr-4 opacity-0 group-hover/carousel:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 ease-in-out"
               aria-label="Next image"
             >
-              <div className="rounded-full bg-surface/90 flex items-center justify-center text-primary group-hover/btn:bg-surface group-hover/btn:scale-105 transition-all duration-200 shadow-sm w-8 h-8">
+              <div className="rounded-full bg-surface/90 flex items-center justify-center text-primary group-hover/btn:bg-surface transition-colors duration-200 shadow-sm w-8 h-8">
                 <ChevronRight size={20} />
               </div>
             </button>
@@ -165,7 +165,7 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
                 alt={project.images[0].label}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-all duration-500"
+                className="object-cover"
               />
             ) : null}
           </div>
