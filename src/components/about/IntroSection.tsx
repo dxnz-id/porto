@@ -97,11 +97,11 @@ export default function IntroSection() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8">
             {[
-              { label: "Front End", items: [["TypeScript", "typescript"], ["React", "react"], ["Next.js", "nextjs2"], ["Tailwind CSS", "tailwindcss"], ["shadcn/ui", null]] },
-              { label: "Back End", items: [["Laravel", "laravel"], ["PHP", "php"], ["Go", "go"], ["Node.js", "nodejs"], ["REST API", null]] },
-              { label: "Database", items: [["MySQL", "mysql"], ["PostgreSQL", "postgresql"], ["SQLite", "sqlite"]] },
-              { label: "Cloud & DevOps", items: [["Docker", "docker"], ["Linux", "linux"], ["AWS", "aws"], ["Firebase", "firebase"]] },
-              { label: "Tools", items: [["Git", "git"], ["Figma", "figma"], ["Postman", "postman"]] },
+              { label: "Front End", items: [["React", "react"], ["Next.js", "nextjs2"], ["Tailwind CSS", "tailwindcss"]] },
+              { label: "Back End", items: [["Laravel", "laravel"], ["PHP", "php"], ["Node.js", "nodejs"]] },
+              { label: "Database", items: [["MySQL", "mysql"]] },
+              { label: "Cloud & DevOps", items: [["Docker", "docker"], ["Linux", "linux"]] },
+              { label: "Tools", items: [["Git", "git"], ["Figma", "figma"]] },
             ].map(({ label, items }, i) => (
               <div key={label} className="stack-category">
                 <div className="flex items-baseline gap-3 mb-3">
