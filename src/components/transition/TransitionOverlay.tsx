@@ -56,8 +56,6 @@ export default function TransitionOverlay({
       timersRef.current = [];
 
       if (status === "covering") {
-        // Tiles pop in one by one in random order — square by square,
-        // mirroring the character of the reveal phase.
         coverOrder.forEach((tileIndex, position) => {
           const tile = tiles[tileIndex];
           if (!tile) return;
@@ -83,8 +81,6 @@ export default function TransitionOverlay({
       }
 
       if (status === "revealing") {
-        // Per-tile individual delays from the pre-shuffled order.
-        // No GSAP stagger object — the randomness lives in `order`.
         order.forEach((tileIndex, position) => {
           const tile = tiles[tileIndex];
           if (!tile) return;

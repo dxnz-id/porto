@@ -45,7 +45,6 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-8 max-w-2xl">
-      {/* Name */}
       <div className="flex flex-col gap-2">
         <label htmlFor="name" className={labelClass}>
           Name
@@ -62,7 +61,6 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Subject */}
       <div className="flex flex-col gap-2">
         <label htmlFor="subject" className={labelClass}>
           Subject
@@ -79,7 +77,6 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Message */}
       <div className="flex flex-col gap-2">
         <label htmlFor="message" className={labelClass}>
           Message
@@ -96,7 +93,6 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Submit */}
       <button
         type="submit"
         className="mt-4 self-start text-label-mono text-primary hover:text-secondary flex items-center gap-2 group transition-colors"

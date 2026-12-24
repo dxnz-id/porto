@@ -47,8 +47,6 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
     setCurrentIndex(Math.round(el.scrollLeft / el.clientWidth));
   }, []);
 
-  // Border logic: prototype shows border-right on all but last card in the row
-  // Grid is 2-col desktop → cards at index 0,2,... get border-right
   const borderClass = isLast
     ? "border-b md:border-b-0"
     : "border-b md:border-r border-border-hairline";
@@ -64,7 +62,6 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
         </p>
       </div>
 
-      {/* Tech stack tags */}
       <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-border-hairline">
         {project.techStack.map((tech) => (
           <span
@@ -84,9 +81,7 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
     >
       {hasCarousel ? (
         <>
-          {/* Image / carousel area — controls stay outside the card link */}
           <div className="mb-8 overflow-hidden bg-surface-container relative h-64 border border-border-hairline group/carousel">
-            {/* Snap scroll track */}
             <div
               ref={carouselRef}
               onScroll={handleScroll}
@@ -108,7 +103,6 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
               ))}
             </div>
 
-            {/* Prev button */}
             <button
               type="button"
               onClick={handlePrev}
@@ -120,7 +114,6 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
               </div>
             </button>
 
-            {/* Next button */}
             <button
               type="button"
               onClick={handleNext}
@@ -132,7 +125,6 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
               </div>
             </button>
 
-            {/* Dot indicators */}
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 ease-in-out">
               {project.images.map((_, i) => (
                 <div
@@ -157,7 +149,6 @@ export default function ProjectCard({ project, isLast }: ProjectCardProps) {
           href={`/projects/${project.slug}`}
           className="flex flex-col flex-grow"
         >
-          {/* Static image — no carousel controls, so the whole card stays a link */}
           <div className="mb-8 overflow-hidden bg-surface-container relative h-64 border border-border-hairline">
             {project.images.length > 0 ? (
               <Image

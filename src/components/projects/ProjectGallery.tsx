@@ -24,7 +24,6 @@ export default function ProjectGallery({ images }: ProjectGalleryProps) {
               sizes="(max-width: 768px) 85vw, 800px"
               className="object-cover"
             />
-            {/* Label overlay */}
             <div className="absolute bottom-4 left-4 bg-surface/90 px-3 py-1 border border-border-hairline">
               <span className="text-label-mono text-primary">
                 {String(i + 1).padStart(2, "0")} / {img.label}

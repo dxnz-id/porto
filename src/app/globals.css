@@ -1,12 +1,7 @@
 @import "tailwindcss";
 
-/* ═══════════════════════════════════════════════════════════════════
-   DXNZ Design System — Architectural Monochrome
-   Tailwind CSS v4 — All tokens via @theme
-   ═══════════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* ── Colors (Monochrome palette from DESIGN.md) ── */
   --color-surface: #f9f9f9;
   --color-surface-dim: #dadada;
   --color-surface-bright: #f9f9f9;
@@ -47,17 +42,14 @@
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
-  /* Functional colors */
   --color-border-hairline: #E5E7EB;
   --color-text-muted: #6B7280;
   --color-bg-off-white: #F9FAFB;
 
-  /* ── Typography (font families via next/font CSS variables) ── */
   --font-family-headline: var(--font-headline), "Hanken Grotesk", sans-serif;
   --font-family-body: var(--font-body), "Inter", sans-serif;
   --font-family-mono: var(--font-mono), "JetBrains Mono", monospace;
 
-  /* ── Spacing ── */
   --spacing-unit: 4px;
   --spacing-gutter: 24px;
   --spacing-margin-desktop: 64px;
@@ -65,12 +57,6 @@
   --spacing-section-gap: 128px;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   Typography Utility Classes
-   Matches design tokens from DESIGN.md:
-   headline-xl, headline-lg, headline-lg-mobile,
-   body-lg, body-md, label-mono, label-caps
-   ═══════════════════════════════════════════════════════════════════ */
 
 @utility text-headline-xl {
   font-family: var(--font-family-headline);
@@ -126,9 +112,6 @@
   letter-spacing: 0.02em;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   Base Styles
-   ═══════════════════════════════════════════════════════════════════ */
 
 html {
   scroll-behavior: smooth;
@@ -156,21 +139,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection highlight matching primary */
 ::selection {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
-/* Visible keyboard focus ring, inside the palette */
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   Utility: Hide scrollbar (for snap-scroll carousels)
-   ═══════════════════════════════════════════════════════════════════ */
 
 @utility scrollbar-hide {
   -ms-overflow-style: none;

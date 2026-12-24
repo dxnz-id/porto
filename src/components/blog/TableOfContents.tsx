@@ -18,8 +18,6 @@ export default function TableOfContents({
   const [activeId, setActiveId] = useState<string>("");
   const observerRef = useRef<IntersectionObserver | null>(null);
 
-  // Parse headings from the article after it renders. Deferred one frame so the
-  // DOM scan does not cascade a synchronous re-render inside the effect.
   useEffect(() => {
     const article = document.getElementById(articleId);
     if (!article) return;
@@ -29,7 +27,6 @@ export default function TableOfContents({
 
     nodes.forEach((node) => {
       if (!node.id) return;
-      // KaTeX renders both MathML and visual HTML; drop the MathML copy.
       const clone = node.cloneNode(true) as HTMLElement;
       clone.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
       parsed.push({
@@ -43,7 +40,6 @@ export default function TableOfContents({
     return () => cancelAnimationFrame(frame);
   }, [articleId]);
 
-  // IntersectionObserver to track active heading
   useEffect(() => {
     if (!headings.length) return;
 
@@ -51,7 +47,6 @@ export default function TableOfContents({
 
     observerRef.current = new IntersectionObserver(
       (entries) => {
-        // Find the first intersecting heading
         const visible = entries.filter((e) => e.isIntersecting);
         if (visible.length > 0) {
           setActiveId(visible[0].target.id);
@@ -100,7 +95,6 @@ export default function TableOfContents({
               className="flex items-center gap-3 group/item cursor-pointer"
               title={text}
             >
-              {/* Label — visible on group hover */}
               <span
                 className={`text-label-mono whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 ${
                   isActive ? "text-primary" : "text-secondary"
@@ -109,7 +103,6 @@ export default function TableOfContents({
                 {text.length > 28 ? text.slice(0, 28) + "…" : text}
               </span>
 
-              {/* Bar indicator */}
               <div
                 style={{ width: barWidth }}
                 className={`h-0.5 transition-[background-color,opacity] duration-200 rounded-full ${

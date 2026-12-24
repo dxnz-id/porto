@@ -59,7 +59,6 @@ export function useTransition(photos: string[]) {
   }, [photos]);
 
   const handleCovered = useCallback(() => {
-    // Clear progress IMMEDIATELY — text must not be visible when reveal starts.
     stopCounting();
 
     const href = pendingHrefRef.current;
@@ -79,7 +78,6 @@ export function useTransition(photos: string[]) {
 
       if (transitionGenRef.current !== gen || !pendingHrefRef.current) return;
 
-      // Hide progress text BEFORE triggering reveal
       setStatus("revealing");
     });
   }, [router, stopCounting, startCounting]);
@@ -99,7 +97,6 @@ export function useTransition(photos: string[]) {
   const go = useCallback(
     async (href: string) => {
       if (busyRef.current) return;
-      // Read pathname directly without adding it to deps to keep Context value stable
       const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
       if (href === currentPath || !canAnimate()) {
         router.push(href);
@@ -114,7 +111,6 @@ export function useTransition(photos: string[]) {
       try {
         setFrozenChildren(childrenRef.current);
 
-        // Never reuse the 3 most recent photos.
         const candidates =
           photos.length > 1 && lastPhotoRef.current.length > 0
             ? photos.filter((p) => !lastPhotoRef.current.includes(p))
@@ -123,8 +119,6 @@ export function useTransition(photos: string[]) {
           candidates[Math.floor(Math.random() * candidates.length)];
         lastPhotoRef.current = [photo, ...lastPhotoRef.current].slice(0, PHOTO_HISTORY);
 
-        // Square cells flush with the left/right/top viewport edges;
-        // excess rows overflow at the bottom (clipped by the overlay).
         const { cols, rows, cell: cellSize } = computeGrid(
           window.innerWidth,
           window.innerHeight,
@@ -140,8 +134,6 @@ export function useTransition(photos: string[]) {
         const coverEach = (COVER_TOTAL - COVER_TILE_DURATION) / total;
         const staggerEach = (REVEAL_TOTAL - REVEAL_TILE_DURATION) / total;
 
-        // PHOTO GATE: wait for decode + GPU buffer, max 800ms.
-        // Decision is made BEFORE overlay mounts — no mid-transition switching.
         const { ready, dims } = await waitForPhoto(photo);
 
         if (transitionGenRef.current !== gen) return;
@@ -171,7 +163,6 @@ export function useTransition(photos: string[]) {
   const value = useMemo(() => ({ go }), [go]);
 
   return {
-    // State
     status,
     activePhoto,
     gridConfig,
@@ -180,13 +171,10 @@ export function useTransition(photos: string[]) {
     photoDims,
     showProgress,
     progressValue,
-    // Callbacks
     go,
     handleCovered,
     handleRevealed,
-    // Context value
     contextValue: value,
-    // For updating children ref
     updateChildren: (children: React.ReactNode) => {
       childrenRef.current = children;
     },

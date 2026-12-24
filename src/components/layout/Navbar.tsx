@@ -27,7 +27,6 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, []);
 
-  // Close the menu when the route changes (e.g. after a page transition).
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -40,7 +39,6 @@ export default function Navbar() {
     if (!menuBtnRef.current) return;
     if (prefersReducedMotion()) return;
     if (mobileMenuOpen) {
-      // Menu opens, animate "Menu" text out
       gsap.to(menuBtnRef.current, {
         opacity: 0,
         y: -8,
@@ -48,7 +46,6 @@ export default function Navbar() {
         ease: "power1.inOut",
       });
     } else {
-      // Menu closes (or initial load), animate "Menu" text in
       gsap.fromTo(
         menuBtnRef.current,
         { opacity: 0, y: -8 },
@@ -63,7 +60,6 @@ export default function Navbar() {
         id="site-header"
         className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 bg-surface/80 backdrop-blur-lg border-b border-border-hairline"
       >
-        {/* Logo */}
         <TransitionLink
           href="/"
           className="font-headline font-semibold tracking-tighter text-primary text-[24px] md:text-[28px]"
@@ -71,7 +67,6 @@ export default function Navbar() {
           DXNZ
         </TransitionLink>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center h-full">
           {navLinks.map(({ href, label }) => {
             const isActive =
@@ -95,7 +90,6 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Mobile — text menu trigger */}
         <button
           ref={menuBtnRef}
           id="menu-trigger"

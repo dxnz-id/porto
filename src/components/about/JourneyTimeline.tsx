@@ -110,14 +110,12 @@ export default function JourneyTimeline() {
         ref={itemsRef}
         className="relative pl-6 md:pl-12 ml-2 md:ml-4 space-y-16"
       >
-        {/* Vertical line — animated draw */}
         <div
           ref={lineRef}
           className="absolute left-0 inset-y-0 w-px bg-border-hairline"
         />
         {entries.map((entry, i) => (
           <div key={i} data-timeline-item="" className="relative">
-            {/* Dot indicator */}
             {entry.type === "milestone" ? (
               <div className="absolute -left-[31px] md:-left-[55px] top-1 w-3 h-3 bg-primary rounded-full ring-4 ring-surface" />
             ) : (
@@ -125,14 +123,12 @@ export default function JourneyTimeline() {
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-gutter">
-              {/* Year */}
               <div className="md:col-span-1">
                 <span className="text-label-mono text-on-surface-variant">
                   {entry.year}
                 </span>
               </div>
 
-              {/* Content */}
               <div className="md:col-span-3">
                 <h3 className="text-body-lg font-semibold text-primary mb-2">
                   {entry.title}
@@ -141,7 +137,6 @@ export default function JourneyTimeline() {
                   {entry.description}
                 </p>
 
-                {/* Sub-items (competitions etc.) */}
                 {entry.subItems && (
                   <ul className="space-y-3 border-l border-border-hairline pl-4 ml-1 mt-4">
                     {entry.subItems.map((item, j) => {

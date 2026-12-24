@@ -11,7 +11,6 @@ export function sameUrl(href: string | null): boolean {
   );
 }
 
-/** Resolve once the pushed route has applied, fonts are ready, and a beat has passed. */
 export function waitForPageLoaded(href: string | null): Promise<void> {
   const deadline = new Promise<void>((resolve) =>
     setTimeout(resolve, LOAD_TIMEOUT),
@@ -24,7 +23,6 @@ export function waitForPageLoaded(href: string | null): Promise<void> {
     try {
       await document.fonts.ready;
     } catch {
-      /* fonts API unavailable — proceed */
     }
     await new Promise((r) =>
       requestAnimationFrame(() => requestAnimationFrame(r)),

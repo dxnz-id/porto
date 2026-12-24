@@ -30,7 +30,6 @@ export default function ShareSection({
         await navigator.share({ title, text: description, url });
         return;
       } catch (err) {
-        // User cancelled the native sheet — nothing else to do.
         if (err instanceof Error && err.name === "AbortError") return;
       }
     }
@@ -81,7 +80,6 @@ export default function ShareSection({
         </div>
       </div>
 
-      {/* Toast notification */}
       <div
         role="status"
         className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-primary text-on-primary text-label-mono transition-[opacity,transform] duration-300 ${

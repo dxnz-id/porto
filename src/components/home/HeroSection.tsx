@@ -14,7 +14,6 @@ export default function HeroSection() {
     () => {
       if (prefersReducedMotion()) return;
 
-      // Line-by-line clip reveal — each line rises from overflow:hidden container
       const lines = Array.from(
         containerRef.current?.querySelectorAll("[data-line]") ?? [],
       );
@@ -52,14 +51,12 @@ export default function HeroSection() {
         ref={containerRef}
         className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop"
       >
-        {/* Label */}
         <div className="overflow-hidden mb-6">
           <p data-line className="text-label-caps text-secondary">
             Fullstack Developer
           </p>
         </div>
 
-        {/* H1 — line-by-line clip reveal */}
         <h1 className="text-headline-lg-mobile md:text-headline-xl mb-8 max-w-3xl">
           <span className="overflow-hidden block">
             <span data-line className="block text-primary">
@@ -83,7 +80,6 @@ export default function HeroSection() {
           </span>
         </h1>
 
-        {/* CTA */}
         <Link
           data-extra=""
           href="#work"

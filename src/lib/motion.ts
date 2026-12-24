@@ -1,4 +1,3 @@
-/** True when the user asked the OS for less animation. Safe on the server. */
 export function prefersReducedMotion(): boolean {
   return (
     typeof window !== "undefined" &&

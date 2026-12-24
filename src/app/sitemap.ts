@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}${path}`,
   }));
 
-  // Posts marked noindex stay out of the sitemap.
   const postRoutes = posts
     .filter((post) => !post.noindex)
     .map((post) => ({ url: `${SITE_URL}/blog/${post.slug}` }));

@@ -1,5 +1,3 @@
-/** Copy text, falling back to execCommand where the async Clipboard API is
- *  unavailable (plain HTTP, denied permission). Returns true on success. */
 export async function copyToClipboard(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {
@@ -7,7 +5,6 @@ export async function copyToClipboard(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // fall through to the legacy path
   }
 
   const ta = document.createElement("textarea");

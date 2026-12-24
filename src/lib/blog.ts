@@ -7,7 +7,6 @@ export interface BlogPost {
   noindex?: boolean;
 }
 
-// Static list — source of truth for slugs, metadata used in client components
 export const posts: BlogPost[] = [
   {
     slug: "markdown-test",

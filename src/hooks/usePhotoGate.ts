@@ -6,19 +6,12 @@ interface PhotoGateResult {
   dims: { w: number; h: number } | null;
 }
 
-/**
- * Wait for an image to decode + upload to GPU, with a hard timeout.
- * Returns a stable `waitForPhoto` function — call it inside `go()`.
- *
- * Decision is made BEFORE the overlay mounts — no mid-transition switching.
- */
 export function usePhotoGate() {
   const waitForPhoto = useCallback(
     async (src: string): Promise<PhotoGateResult> => {
       const img = new Image();
       img.src = src;
 
-      // Cached image: skip gate, use immediately
       if (img.complete && img.naturalWidth > 0) {
         return {
           ready: true,
@@ -26,7 +19,6 @@ export function usePhotoGate() {
         };
       }
 
-      // Not cached: race decode + GPU buffer vs hard timeout
       return new Promise<PhotoGateResult>((resolve) => {
         const timeout = setTimeout(() => {
           resolve({ ready: false, dims: null });

@@ -1,20 +1,11 @@
-/** Shared tile gap in px — single source of truth for grid math + style. */
 export const TRANSITION_TILE_GAP = 0;
 
 export interface TransitionGrid {
   cols: number;
   rows: number;
-  /** Exact square cell edge in px. */
   cell: number;
 }
 
-/**
- * Compute a square-cell grid for a viewport.
- *
- * Left/right/top edges sit exactly flush with the viewport; any excess
- * rows overflow at the bottom (meant to be clipped by overflow-hidden).
- * Cells are always perfectly square, at any aspect ratio including 1:1.
- */
 export function computeGrid(
   viewportWidth: number,
   viewportHeight: number,

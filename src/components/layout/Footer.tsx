@@ -7,7 +7,6 @@ export default function Footer() {
   return (
     <footer className="w-full px-margin-mobile md:px-margin-desktop border-t border-border-hairline bg-surface py-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-        {/* Logo + Copyright */}
         <div className="flex flex-col gap-2">
           <TransitionLink
             href="/"
@@ -20,7 +19,6 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Social Links */}
         <nav className="flex flex-col md:flex-row gap-6 md:gap-8">
           <a
             href={`mailto:${EMAIL}`}

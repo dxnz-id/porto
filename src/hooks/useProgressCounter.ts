@@ -6,11 +6,6 @@ interface ProgressCounterState {
   progressValue: number;
 }
 
-/**
- * Self-contained progress counter.
- * `startCounting(gen)` kicks off a 1s delay then RAF counting loop.
- * `stopCounting()` cancels all timers and resets to zero.
- */
 export function useProgressCounter() {
   const [state, setState] = useState<ProgressCounterState>({
     showProgress: false,
@@ -34,7 +29,6 @@ export function useProgressCounter() {
 
   const startCounting = useCallback(
     (gen: number, getGen: () => number, hasPendingHref: () => boolean) => {
-      // Always clean up first
       if (timerRef.current) clearTimeout(timerRef.current);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
 
@@ -42,9 +36,8 @@ export function useProgressCounter() {
         if (getGen() !== gen || !hasPendingHref()) return;
         setState((prev) => ({ ...prev, showProgress: true }));
 
-        // Counting loop: fast ramp to 99%, then micro-increment.
         const start = Date.now();
-        const RAMP_DURATION = 1500; // ms to reach 99%
+        const RAMP_DURATION = 1500;
 
         const tick = () => {
           if (getGen() !== gen || !hasPendingHref()) return;

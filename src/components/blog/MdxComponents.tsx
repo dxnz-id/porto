@@ -17,8 +17,6 @@ function extractText(node: ReactNode): string {
   return "";
 }
 
-/** Markdown images and explicit <BlogImage> both use this. Markdown has no
- *  dimensions, so unknown images get a 3:2 box to reserve space. */
 function BlogImage({
   src,
   alt,
@@ -64,15 +62,10 @@ function BlogImage({
 }
 
 export const mdxComponents: MdxComponentMap = {
-  /**
-   * rehype-pretty-code wraps code blocks in a <figure data-rehype-pretty-code-figure>
-   * We intercept this figure to extract raw text and determine if it's mermaid or a normal code block.
-   */
   figure: ({ children, ...props }) => {
     if ("data-rehype-pretty-code-figure" in props) {
       const rawCode = extractText(children);
 
-      // rehype-pretty-code puts data-language on the inner <pre> element
       const child = children as React.ReactElement<{
         "data-language"?: string;
       }> | null;
@@ -95,11 +88,9 @@ export const mdxComponents: MdxComponentMap = {
   },
 
   code: ({ children, ...props }) => {
-    // rehype-pretty-code adds data-language or data-theme to the <code> block inside the <pre>
     if ("data-language" in props || "data-theme" in props) {
       return <code {...props}>{children}</code>;
     }
-    // Inline code styling
     return (
       <code className="font-mono text-[14px] px-1.5 py-0.5 bg-surface-container-low border border-border-hairline text-primary rounded-sm" {...props}>
         {children}

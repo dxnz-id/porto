@@ -85,16 +85,13 @@ export default function AboutPreview() {
       id="about"
       className="py-16 md:py-24 border-b border-border-hairline bg-bg-off-white"
     >
-      {/* Inner container */}
       <div className="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
-        {/* Section header */}
         <div className="mb-12">
           <p className="text-label-caps text-secondary mb-2">About</p>
           <div className="border-b border-border-hairline" />
         </div>
 
         <div className="grid grid-cols-4 md:grid-cols-12 gap-gutter">
-          {/* Photo */}
           <div ref={photoRef} className="col-span-4 md:col-span-4 mb-8 md:mb-0">
             <div className="w-full aspect-[3/4] border border-border-hairline bg-surface relative overflow-hidden">
               <Image
@@ -107,7 +104,6 @@ export default function AboutPreview() {
             </div>
           </div>
 
-          {/* Text content */}
           <div
             ref={textRef}
             className="col-span-4 md:col-span-7 flex flex-col justify-center md:col-start-6"
@@ -129,7 +125,6 @@ export default function AboutPreview() {
               />
             </TransitionLink>
 
-            {/* Tech Stack */}
             <div ref={interestsBorderRef} className="border-t border-border-hairline pt-8">
               <p ref={interestsLabelRef} className="text-label-caps text-secondary mb-6">Interests</p>
               <ul ref={interestsGridRef} className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-8">

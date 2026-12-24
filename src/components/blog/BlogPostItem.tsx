@@ -13,12 +13,10 @@ export default function BlogPostItem({ post }: BlogPostItemProps) {
       className="group py-8 border-b border-border-hairline hover:bg-surface-container-low transition-colors duration-200 -mx-margin-mobile md:-mx-margin-desktop px-margin-mobile md:px-margin-desktop block"
     >
       <div className="grid grid-cols-4 md:grid-cols-12 gap-gutter items-center">
-        {/* Date */}
         <div className="col-span-4 md:col-span-2 mb-4 md:mb-0">
           <span className="text-label-mono text-secondary">{post.date}</span>
         </div>
 
-        {/* Title + description */}
         <div className="col-span-4 md:col-span-9">
           <h3 className="text-headline-lg-mobile md:text-headline-lg text-primary group-hover:translate-x-2 transition-transform duration-300">
             {post.title}
@@ -28,7 +26,6 @@ export default function BlogPostItem({ post }: BlogPostItemProps) {
           </p>
         </div>
 
-        {/* Arrow */}
         <div className="hidden md:flex md:col-span-1 justify-end">
           <ArrowUpRight
             size={20}

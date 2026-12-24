@@ -25,7 +25,6 @@ export default function MobileMenu({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   const [shouldRender, setShouldRender] = useState(isOpen);
-  // Keep the overlay mounted for its exit animation.
   if (isOpen && !shouldRender) setShouldRender(true);
 
   useGSAP(
@@ -40,21 +39,18 @@ export default function MobileMenu({
       const links = linksRef.current.querySelectorAll("a");
 
       if (isOpen) {
-        // Fade in background without moving the whole container
         gsap.fromTo(
           overlayRef.current,
           { opacity: 0 },
           { opacity: 1, duration: 0.3, ease: "power1.out" }
         );
 
-        // Animate the "Close" text
         gsap.fromTo(
           closeBtnRef.current,
           { opacity: 0, y: -8 },
           { opacity: 1, y: 0, duration: 0.3, ease: "power1.out", delay: 0.05 }
         );
 
-        // Stagger the links
         gsap.fromTo(
           links,
           { opacity: 0, y: 16 },
@@ -68,7 +64,6 @@ export default function MobileMenu({
           }
         );
 
-        // Fade in footer
         if (footerRef.current) {
           gsap.fromTo(
             footerRef.current,
@@ -77,7 +72,6 @@ export default function MobileMenu({
           );
         }
       } else if (shouldRender) {
-        // Animate out
         gsap.to(overlayRef.current, {
           opacity: 0,
           duration: 0.3,
@@ -150,7 +144,6 @@ export default function MobileMenu({
       aria-label="Menu"
       className="fixed inset-0 z-[60] bg-surface flex flex-col"
     >
-      {/* Header — matches navbar */}
       <div className="flex justify-between items-center px-margin-mobile h-20 border-b border-border-hairline shrink-0">
         <TransitionLink
           href="/"
@@ -170,7 +163,6 @@ export default function MobileMenu({
         </button>
       </div>
 
-      {/* Nav links — numbered, large, left-aligned */}
       <div
         ref={linksRef}
         className="flex flex-col justify-center flex-grow px-margin-mobile"
@@ -190,11 +182,9 @@ export default function MobileMenu({
                 isActive ? "text-primary" : "text-secondary"
               }`}
             >
-              {/* Index */}
               <span className="text-xs font-mono tabular-nums text-secondary w-6 shrink-0">
                 0{i + 1}
               </span>
-              {/* Label */}
               <span
                 className={`text-headline-lg-mobile tracking-tight transition-transform duration-300 ${
                   isActive ? "" : "group-hover:translate-x-1"
@@ -207,7 +197,6 @@ export default function MobileMenu({
         })}
       </div>
 
-      {/* Footer info */}
       <div
         ref={footerRef}
         className="px-margin-mobile pb-8 pt-6 flex justify-between items-end shrink-0"

@@ -24,7 +24,6 @@ export default function ProjectMetadata({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-        {/* Left: Tech stack tags */}
         <div className="flex flex-wrap gap-2 content-start">
           {techStack.map((tech) => (
             <span
@@ -36,7 +35,6 @@ export default function ProjectMetadata({
           ))}
         </div>
 
-        {/* Right: Meta grid */}
         <div className="grid grid-cols-2 gap-x-8 gap-y-8">
           {metaItems.map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-1">

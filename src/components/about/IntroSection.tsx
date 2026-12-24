@@ -65,7 +65,6 @@ export default function IntroSection() {
       ref={sectionRef}
       className="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-16 md:mb-24 items-start"
     >
-      {/* Photo */}
       <div ref={photoRef} className="md:col-span-4 lg:col-span-3">
         <div className="aspect-[3/4] w-full border border-border-hairline relative overflow-hidden bg-bg-off-white">
           <Image
@@ -79,7 +78,6 @@ export default function IntroSection() {
         </div>
       </div>
 
-      {/* Intro text + stack */}
       <div
         ref={textRef}
         className="md:col-span-8 lg:col-span-7 lg:col-start-5 pt-4 md:pt-0"

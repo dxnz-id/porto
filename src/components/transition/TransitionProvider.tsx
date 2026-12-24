@@ -10,15 +10,10 @@ export type TransitionStatus = "idle" | "covering" | "revealing";
 export interface GridConfig {
   cols: number;
   rows: number;
-  /** Square cell edge in px — grid is always 1:1. */
   cellSize: number;
-  /** Per-tile delay step for the cover (in) phase. */
   coverEach: number;
-  /** Per-tile delay step for the reveal (out) phase. */
   staggerEach: number;
-  /** Tile indexes in the order they appear (pre-shuffled). */
   coverOrder: number[];
-  /** Tile indexes in the order they disappear (pre-shuffled). */
   order: number[];
 }
 
@@ -58,7 +53,6 @@ export default function TransitionProvider({
     updateChildren,
   } = useTransition(photos);
 
-  // Update children ref on every render
   updateChildren(children);
 
   return (

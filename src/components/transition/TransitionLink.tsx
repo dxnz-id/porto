@@ -8,11 +8,9 @@ interface TransitionLinkProps {
   className?: string;
   title?: string;
   children: React.ReactNode;
-  /** Called before the transition starts (e.g. close the mobile menu). */
   onNavigate?: () => void;
 }
 
-/** Drop-in replacement for internal next/link with a photo grid transition. */
 export default function TransitionLink({
   href,
   className,

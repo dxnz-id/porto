@@ -40,17 +40,14 @@ export default function Mermaid({ chart }: MermaidProps) {
   const [fitScale, setFitScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
 
-  // Mouse drag state (state, not ref: cursor + transition read it while rendering)
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
   const translateAtDragStart = useRef({ x: 0, y: 0 });
 
-  // Touch refs
   const lastTouchRef = useRef<{ x: number; y: number } | null>(null);
   const lastPinchDistRef = useRef<number | null>(null);
   const scaleAtPinchStart = useRef(1);
 
-  // ── Fit scale ──────────────────────────────────────────────────────────────
   const computeFitScale = useCallback(() => {
     const svgEl = measureRef.current?.querySelector("svg");
     if (!svgEl) return 1;
@@ -65,7 +62,6 @@ export default function Mermaid({ chart }: MermaidProps) {
     return parseFloat(Math.min(scaleX, scaleY).toFixed(3));
   }, []);
 
-  // Reset to fit view when modal opens
   useEffect(() => {
     if (!isEnlarged) return;
     const r1 = requestAnimationFrame(() => {
@@ -81,7 +77,6 @@ export default function Mermaid({ chart }: MermaidProps) {
     return () => cancelAnimationFrame(r1);
   }, [isEnlarged, computeFitScale]);
 
-  // Lock body scroll, then restore whatever was there before.
   useEffect(() => {
     if (!isEnlarged) return;
     const previous = document.body.style.overflow;
@@ -91,7 +86,6 @@ export default function Mermaid({ chart }: MermaidProps) {
     };
   }, [isEnlarged]);
 
-  // ── Render mermaid ─────────────────────────────────────────────────────────
   useEffect(() => {
     if (!chart?.trim()) return;
     let cancelled = false;
@@ -102,7 +96,6 @@ export default function Mermaid({ chart }: MermaidProps) {
           startOnLoad: false,
           theme: "neutral",
           darkMode: false,
-          // Keep mermaid's giant error SVG out of <body>; the catch below renders our own box.
           suppressErrorRendering: true,
           flowchart: { curve: "basis", padding: 20 },
           sequence: {
@@ -128,7 +121,6 @@ export default function Mermaid({ chart }: MermaidProps) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Modal keyboard behaviour: Escape closes, Tab stays inside, focus returns.
   useEffect(() => {
     if (!isEnlarged) return;
 
@@ -167,7 +159,6 @@ export default function Mermaid({ chart }: MermaidProps) {
     };
   }, [isEnlarged]);
 
-  // ── Mouse handlers ─────────────────────────────────────────────────────────
   const onMouseDown = useCallback((e: React.MouseEvent) => {
     if (e.button !== 0) return;
     setIsDragging(true);
@@ -194,7 +185,6 @@ export default function Mermaid({ chart }: MermaidProps) {
     setScale((s) => parseFloat(Math.min(maxS, Math.max(minS, s + delta)).toFixed(3)));
   }, []);
 
-  // ── Touch handlers (drag + pinch) ──────────────────────────────────────────
   const onTouchStart = useCallback((e: React.TouchEvent) => {
     if (e.touches.length === 1) {
       const t = e.touches[0];
@@ -235,13 +225,11 @@ export default function Mermaid({ chart }: MermaidProps) {
     lastPinchDistRef.current = null;
   }, []);
 
-  // ── Controls ───────────────────────────────────────────────────────────────
   const zoom = (delta: number) => {
     const minS = fitScaleRef.current * 0.1;
     const maxS = fitScaleRef.current * 5;
     setScale((s) => parseFloat(Math.min(maxS, Math.max(minS, s + delta)).toFixed(3)));
   };
-  // NOTE: pan(0, +PAN_STEP) moves diagram DOWN → user sees content move up → "up" button
   const pan = (dx: number, dy: number) =>
     setTranslate((t) => ({ x: t.x + dx, y: t.y + dy }));
   const resetView = () => {
@@ -257,7 +245,6 @@ export default function Mermaid({ chart }: MermaidProps) {
   const btnClass =
     "p-1.5 bg-surface-container-high hover:bg-surface-container-highest active:bg-surface-container-highest border border-border-hairline rounded text-secondary hover:text-primary transition-colors shadow-sm touch-manipulation";
 
-  // ── Early returns ──────────────────────────────────────────────────────────
   if (error) {
     return (
       <div className="my-8 p-4 border border-red-800/50 bg-red-950/20 font-mono text-[13px] text-red-400 overflow-x-auto rounded-md">
@@ -282,7 +269,6 @@ export default function Mermaid({ chart }: MermaidProps) {
 
   return (
     <>
-      {/* Hidden off-screen div to measure actual SVG pixel size */}
       <div
         ref={measureRef}
         aria-hidden="true"
@@ -290,9 +276,7 @@ export default function Mermaid({ chart }: MermaidProps) {
         dangerouslySetInnerHTML={{ __html: svg }}
       />
 
-      {/* ── Inline preview ── */}
       <div className="relative group my-8 border border-border-hairline bg-surface-container-low p-4 md:p-6 rounded-md">
-        {/* Toolbar: always visible on mobile (no hover needed), fade-in on desktop */}
         <div className="absolute top-2 right-2 flex gap-2 z-10 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
           <button
             type="button"
@@ -318,7 +302,6 @@ export default function Mermaid({ chart }: MermaidProps) {
         />
       </div>
 
-      {/* ── Enlarged Modal ── */}
       {isEnlarged && (
         <div
           role="dialog"
@@ -331,7 +314,6 @@ export default function Mermaid({ chart }: MermaidProps) {
             className="relative w-full h-full max-w-6xl max-h-[92vh] bg-surface-container border border-border-hairline rounded-lg overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close */}
             <button
               ref={closeBtnRef}
               type="button"
@@ -343,12 +325,10 @@ export default function Mermaid({ chart }: MermaidProps) {
               <X size={18} />
             </button>
 
-            {/* Zoom % badge */}
             <div className="absolute top-3 left-3 z-20 px-2 py-1 bg-surface-container-high border border-border-hairline rounded text-xs font-mono text-secondary select-none">
               {displayPct}%
             </div>
 
-            {/* Pan / zoom canvas */}
             <div
               ref={canvasRef}
               className="w-full h-full flex items-center justify-center overflow-hidden"
@@ -374,20 +354,12 @@ export default function Mermaid({ chart }: MermaidProps) {
               />
             </div>
 
-            {/* ── D-Pad — bottom right ──
-                Grid:  col1   col2   col3
-                row1:  [ ]    [↑]    [+]
-                row2:  [←]   [⊡]    [→]
-                row3:  [ ]    [↓]    [−]
-            */}
             <div
               className="absolute bottom-3 right-3 z-20 grid gap-1"
               style={{ gridTemplateColumns: "repeat(3, auto)" }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Row 1 */}
               <div />
-              {/* ↑ button: diagram moves UP → translate.y decreases */}
               <button onClick={() => pan(0, -PAN_STEP)} className={btnClass} title="Pan up">
                 <ChevronUp size={16} />
               </button>
@@ -395,7 +367,6 @@ export default function Mermaid({ chart }: MermaidProps) {
                 <ZoomIn size={16} />
               </button>
 
-              {/* Row 2 */}
               <button onClick={() => pan(-PAN_STEP, 0)} className={btnClass} title="Pan left">
                 <ChevronLeft size={16} />
               </button>
@@ -406,9 +377,7 @@ export default function Mermaid({ chart }: MermaidProps) {
                 <ChevronRight size={16} />
               </button>
 
-              {/* Row 3 */}
               <div />
-              {/* ↓ button: diagram moves DOWN → translate.y increases */}
               <button onClick={() => pan(0, PAN_STEP)} className={btnClass} title="Pan down">
                 <ChevronDown size={16} />
               </button>

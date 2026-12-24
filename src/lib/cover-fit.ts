@@ -8,11 +8,6 @@ export interface CoverFitResult {
   hasDims: boolean;
 }
 
-/**
- * Compute cover-fit offsets so the photo covers the whole grid box (centered),
- * producing proportional tiles instead of stretched ones.
- * Falls back to stretch math when natural dimensions are unknown.
- */
 export function computeCoverFit(
   cols: number,
   rows: number,
